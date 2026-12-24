@@ -2,7 +2,7 @@
 
 **Write it, then burn it.** A private brain-dump app for a short break at work. Type out what is stressing you, then shred, burn, wash away or toss the page.
 
-**Live demo:** https://YOUR-SITE.netlify.app
+**Live demo:** https://meltdown-app.netlify.app/
 
 ![Meltdown: a page of worries burning beside Wick, the candle mascot](preview.png)
 
