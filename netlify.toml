@@ -1,0 +1,13 @@
+# Static site: no dependencies and no bundling.
+[build]
+  publish = "."
+  # Link previews need the image's full address, so put this site's URL in front of it.
+  command = "sed -i \"s#content=.preview.png.#content='$URL/preview.png'#\" index.html"
+
+# Only this site's own files may load, and the page may not contact any server.
+[[headers]]
+  for = "/*"
+  [headers.values]
+    Content-Security-Policy = "default-src 'none'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'none'"
+    X-Content-Type-Options = "nosniff"
+    Referrer-Policy = "no-referrer"

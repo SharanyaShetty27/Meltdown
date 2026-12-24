@@ -1,0 +1,127 @@
+/* The room behind the paper: wall, desk, window, plant and mug.
+   Colours come from the variables at the top of style.css. */
+
+#scene {
+  position: fixed;
+  inset: 0;
+  z-index: -1;
+  overflow: hidden;
+  pointer-events: none;
+}
+#scene svg {
+  position: absolute;
+  stroke: none;
+}
+.wood {
+  position: absolute;
+  inset: auto 0 0;
+  height: 136px;
+  background: linear-gradient(var(--wood), var(--wood2));
+  border-top: 5px solid var(--edge);
+}
+/* sunlight or moonlight falling across the wall */
+.beam {
+  position: absolute;
+  top: 0;
+  bottom: 136px;
+  left: calc(50% - var(--side-middle) + 20px);
+  width: 680px;
+  background: linear-gradient(100deg, rgba(var(--beam)), transparent 85%);
+  clip-path: polygon(0 16%, 14% 16%, 100% 100%, 42% 100%);
+}
+/* Wick's candlelight on the wall */
+.glow {
+  position: absolute;
+  left: calc(50% - var(--side-middle) - 260px);
+  bottom: -70px;
+  width: 520px;
+  height: 520px;
+  background: radial-gradient(closest-side, rgba(var(--glow)), transparent);
+}
+[data-state='done'] .glow {
+  opacity: 0;
+}
+.window {
+  --w: min(190px, var(--side) - 36px, 27vh);
+  left: calc(50% - var(--side-middle) - var(--w) / 2);
+  top: 100px;
+  width: var(--w);
+}
+.things {
+  --w: min(210px, var(--side) - 14px, 34vh);
+  left: calc(50% + var(--side-middle) - var(--w) / 2);
+  bottom: 62px;
+  width: var(--w);
+}
+.window .stars {
+  opacity: var(--star);
+}
+.window .star {
+  animation: twinkle 4s ease-in-out infinite;
+}
+.window .star:nth-child(2n) {
+  animation-delay: -2s;
+}
+.things .steam {
+  animation: steam 5s ease-in-out infinite;
+}
+.things .leaves {
+  transform-origin: 142px 118px;
+  animation: sway 7s ease-in-out infinite alternate;
+}
+/* the bin needs that corner of the desk */
+.things {
+  transition: opacity 0.4s;
+}
+[data-state='run'][data-fx='toss'] .things {
+  opacity: 0;
+}
+/* Phones: the paper fills the screen, so a small window waits behind it and shows once the page is gone. */
+@media (max-width: 679px) {
+  .window {
+    --w: 92px;
+    left: 22px;
+    top: 112px;
+  }
+  .things {
+    --w: 120px;
+    left: auto;
+    right: 14px;
+    bottom: 104px;
+    opacity: 0;
+  }
+  .glow,
+  .beam {
+    display: none;
+  }
+  [data-state='done'] .things {
+    opacity: 1;
+  }
+}
+
+@keyframes twinkle {
+  50% {
+    opacity: 0.25;
+  }
+}
+@keyframes steam {
+  0% {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  50% {
+    opacity: 0.6;
+  }
+  100% {
+    opacity: 0;
+    transform: translateY(-12px);
+  }
+}
+@keyframes sway {
+  from {
+    transform: rotate(-1.5deg);
+  }
+  to {
+    transform: rotate(1.5deg);
+  }
+}
