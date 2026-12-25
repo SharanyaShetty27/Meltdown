@@ -65,6 +65,18 @@ fonts/                 Kalam and Figtree
 - **Performance:** drawing supports high-density screens and drops to a lower resolution if the frame rate falls.
 - **Adding an effect:** an effect is a function that returns `step(dt)`, `draw(context)`, `pointer(x, y)`, `stop()` and `done`. Start from `js/effects/fade.js`, add its script tag and button to `index.html`, then register it in `destroy()` in `js/app.js`.
 
+## Tests
+
+The tests open the site in Chromium and check that no request is sent while you type or destroy a page, that nothing is stored, and that the text is gone afterwards. GitHub runs them on every push.
+
+To run them yourself, you need Python 3.11 or newer. The app itself needs nothing installed.
+
+```bash
+pip install -r tests/requirements.txt
+python -m playwright install chromium
+python -m pytest tests -q
+```
+
 ## Privacy
 
 Text exists only in the open tab. It is removed from the editor when an effect starts, and the page is cleared when you leave it. A content security policy stops the page's scripts from sending data to a server.
@@ -82,3 +94,7 @@ Tested in Chrome on desktop and phone-sized screens. Safari and Firefox have not
 ## Credits
 
 [Kalam](https://fonts.google.com/specimen/Kalam) by Indian Type Foundry and [Figtree](https://github.com/erikdkennedy/figtree) by Erik Kennedy, both under the SIL Open Font License. Licence texts are in [`licenses/`](licenses).
+
+## License
+
+The code is under the [MIT License](LICENSE). The fonts keep their own SIL Open Font License.
